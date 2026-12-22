@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaShop | Premium Store</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Nova<span>Shop.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p>✨ NEW COLLECTION 2026</p>
+
+        <h1>Upgrade Your <span>Everyday</span> Style</h1>
+
+        <p>
+            Discover premium products at amazing prices.
+            Shop your favourites today!
+        </p>
+
+        <button onclick="document.getElementById('products').scrollIntoView()">
+            Shop Now →
+        </button>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800"
+         alt="Premium sneakers">
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="section" id="products">
+
+    <div class="section-title">
+        <h2>Explore Our <span>Products</span></h2>
+        <p>Find something you will love.</p>
+    </div>
+
+    <input
+        type="text"
+        class="search-box"
+        placeholder="🔍 Search products..."
+        id="search"
+        oninput="renderProducts()"
+    >
+
+    <!-- CATEGORY FILTER -->
+    <div class="categories">
+
+        <button class="category active"
+                onclick="filterCategory('All',this)">
+            All
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Fashion',this)">
+            Fashion
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Electronics',this)">
+            Electronics
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Accessories',this)">
+            Accessories
+        </button>
+
+    </div>
+
+    <!-- PRODUCT DISPLAY -->
+    <div class="products" id="product-list"></div>
+
+</section>
+
+<!-- OFFER SECTION -->
+<section class="offer" id="offers">
+
+    <h2>Special Weekend Offer!</h2>
+
+    <p>Get up to 40% OFF on selected products.</p>
+
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Explore Deals →
+    </button>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <h2>NovaShop.</h2>
+
+    <p>Shop Smart. Live Better.</p>
+
+    <p>© 2026 NovaShop. All Rights Reserved.</p>
+
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<!-- SHOPPING CART -->
+<div class="cart-panel" id="cart-panel">
+
+    <div class="cart-header">
+
+        <h2>🛒 Your Cart</h2>
+
+        <button class="close" onclick="toggleCart()">×</button>
+
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-total">
+
+        <h3>Total: ₹<span id="total">0</span></h3>
+
+        <button class="checkout" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast">
+    Product Added!
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h2>🎉 Checkout</h2>
+
+        <p>Enter your details to place your demo order.</p>
+
+        <form onsubmit="placeOrder(event)">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Email Address" required>
+
+            <input type="text" placeholder="Delivery Address" required>
+
+            <button type="submit">Place Demo Order</button>
+
+        </form>
+
+        <button onclick="closeModal()" class="cancel-btn">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+<!-- External JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
